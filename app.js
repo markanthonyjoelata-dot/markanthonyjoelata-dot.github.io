@@ -54,11 +54,12 @@
     var c = el("div", "card sample"), th = el("div", "thumb"), src = safeUrl(x.image, true);
     if (src) {
       var i = el("img"); i.src = src; i.alt = x.title; i.loading = "lazy";
-      var a = el("a"); a.href = src; a.target = "_blank"; a.rel = "noopener"; a.title = "Open full size";
+      var link = safeUrl(x.link, true) || src;
+      var a = el("a"); a.href = link; a.target = "_blank"; a.rel = "noopener"; a.title = x.link ? "Open" : "Open full size";
       a.appendChild(i); th.appendChild(a);
     } else th.textContent = "Redacted preview coming soon";
     c.appendChild(th);
-    c.appendChild(el("span", "badge", "Client data removed"));
+    c.appendChild(el("span", "badge", x.badge || "Client data removed"));
     c.appendChild(el("h3", null, x.title));
     c.appendChild(el("p", null, x.text));
     return c;

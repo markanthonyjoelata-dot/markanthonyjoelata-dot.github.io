@@ -117,9 +117,15 @@ window.SITE = {
   // SAMPLE WORK — upload ONLY images you have already redacted IN THE IMAGE FILE
   // (black boxes, not blur — a blur can sometimes be reversed). See GUIDE.md.
   // Example: { title: "CRM pipeline cleanup", text: "Rebuilt stages and automations.", image: "images/sample-crm.png" },
+  // Optional: badge: "Demo data" (label on the card), link: "files/x.pdf" (what opens on click; default = the image).
   samples: [
+    { title: "Weekly Executive Report", text: "The one-page report I send every Friday: KPIs, what got done, what's in progress, and the decisions only you can make, each with my recommendation.", image: "images/sample-weekly-report.png", badge: "Demo data" },
+    { title: "CRM Pipeline Build", text: "A seller-leads pipeline I set up and maintain: clear stages, source tags, next tasks on every card and zero duplicates, so no lead goes cold.", image: "images/sample-crm-pipeline.png", badge: "Demo data" },
+    { title: "SOP: 5-Minute Lead Intake", text: "How I document a process so anyone on the team can run it: trigger, owner, tools, timed steps, daily quality check and clear escalation rules.", image: "images/sample-sop.png", badge: "Demo data" },
+    { title: "Time-Blocked Executive Calendar", text: "How I run an executive's week: protected deep work, batched calls, buffers between meetings and personal time that never gets double-booked.", image: "images/sample-calendar.png", badge: "Demo data" },
     { title: "Cold-Call Copilot: Lead Queue", text: "Custom tool I built for a property management client: paste raw leads from spreadsheets, Zillow or Facebook and it cleans, de-duplicates and queues them for calling. Demo data, details blurred.", image: "images/sample-call-copilot-queue.png" },
     { title: "Cold-Call Copilot: Live Call Console", text: "Guided script, objection handling, skip-trace notes and one-click call logging, so every caller books appointments the same way. Demo data, details blurred.", image: "images/sample-call-copilot-full.png" },
+    { title: "Lead Magnet: The Delegation Playbook", text: "A 5-page guide I wrote and designed to turn website visitors into email leads: time audit, 75 delegable tasks and an ROI worksheet. Click to read it.", image: "images/sample-playbook-cover.png", badge: "Free download", link: "files/delegation-playbook.pdf" },
   ],
 
   tools: ["Zoho One", "Salesforce", "HubSpot", "Follow Up Boss", "Monday.com", "Asana", "Trello", "Mailchimp", "Calendly", "RingCentral", "Zapier", "Canva", "Google Workspace", "Microsoft Office"],
