@@ -1,0 +1,107 @@
+// Renders content.js into the page. You normally never need to edit this file.
+// Everything is inserted as plain text (never as HTML), so nothing typed in content.js can inject code.
+(function () {
+  var S = window.SITE || {};
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fill(id, items, make) {
+    var box = document.getElementById(id);
+    (items || []).forEach(function (it) { box.appendChild(make(it)); });
+    return box;
+  }
+  function card(title, text) {
+    var c = el("div", "card");
+    c.appendChild(el("h3", null, title));
+    c.appendChild(el("p", null, text));
+    return c;
+  }
+  // Only allow local images or http(s) links; anything else (e.g. "javascript:") is ignored.
+  function safeUrl(u, allowRelative) {
+    if (!u) return "";
+    if (/^https:\/\//i.test(u) || /^mailto:/i.test(u)) return u;
+    if (allowRelative && /^[\w\-./]+$/.test(u) && u.indexOf("..") < 0) return u;
+    return "";
+  }
+
+  document.querySelectorAll("[data-k]").forEach(function (n) { n.textContent = S[n.dataset.k] || ""; });
+  document.title = (S.name || "") + " — " + (S.role || "");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var av = document.getElementById("avatar"), photo = safeUrl(S.photo, true);
+  if (photo) { var img = el("img"); img.src = photo; img.alt = S.name || ""; av.appendChild(img); }
+  else av.textContent = S.initials || "";
+
+  fill("stats", S.stats, function (s) { var d = el("div", "stat"); d.appendChild(el("b", null, s.value)); d.appendChild(el("span", null, s.label)); return d; });
+  fill("pains", S.painPoints, function (p) { return el("li", null, p); });
+  fill("services-list", S.services, function (s) {
+    var c = card(s.title, s.text), t = el("div", "tags");
+    (s.tags || []).forEach(function (x) { t.appendChild(el("span", x === "Team-supported" ? "tag team" : "tag", x)); });
+    c.appendChild(t); return c;
+  });
+  fill("steps", S.howIWork, function (s) { return card(s.title, s.text); });
+  fill("privacy-list", S.privacy, function (s) { return card(s.title, s.text); });
+  fill("exp-list", S.experience, function (x) {
+    var c = el("div", "card");
+    c.appendChild(el("h3", null, x.client));
+    c.appendChild(el("div", "role", x.role));
+    var ul = el("ul"); (x.points || []).forEach(function (p) { ul.appendChild(el("li", null, p)); });
+    c.appendChild(ul); return c;
+  });
+  fill("samples", S.samples, function (x) {
+    var c = el("div", "card sample"), th = el("div", "thumb"), src = safeUrl(x.image, true);
+    if (src) {
+      var i = el("img"); i.src = src; i.alt = x.title; i.loading = "lazy";
+      var a = el("a"); a.href = src; a.target = "_blank"; a.rel = "noopener"; a.title = "Open full size";
+      a.appendChild(i); th.appendChild(a);
+    } else th.textContent = "Redacted preview coming soon";
+    c.appendChild(th);
+    c.appendChild(el("span", "badge", "Client data removed"));
+    c.appendChild(el("h3", null, x.title));
+    c.appendChild(el("p", null, x.text));
+    return c;
+  });
+  if (!(S.samples || []).length) document.getElementById("work").hidden = true;
+  if ((S.testimonials || []).length) {
+    document.getElementById("testimonials").hidden = false;
+    fill("testimonial-list", S.testimonials, function (t) {
+      var c = el("blockquote", "card"); c.appendChild(el("p", null, "“" + t.quote + "”")); c.appendChild(el("footer", null, "— " + t.by)); return c;
+    });
+  }
+  fill("tool-list", S.tools, function (t) { return el("span", null, t); });
+  fill("cred-list", S.credentials, function (t) { return el("span", null, t); });
+  fill("faq-list", S.faq, function (f) {
+    var d = el("details"); d.appendChild(el("summary", null, f.q)); d.appendChild(el("p", null, f.a)); return d;
+  });
+
+  var book = safeUrl(S.bookingLink);  // no booking link yet → buttons jump to the contact form
+  document.querySelectorAll(".js-book").forEach(function (a) {
+    if (!book) { a.href = "#contact-form"; return; }
+    a.href = book; a.target = "_blank"; a.rel = "noopener noreferrer";
+  });
+  var lb = document.getElementById("li-btn"), li = safeUrl(S.linkedin); if (li) lb.href = li; else lb.hidden = true;
+
+  // Contact form posts straight to Formspree, which emails you. Only a Formspree address is accepted.
+  var form = document.getElementById("contact-form"), ep = S.formEndpoint || "";
+  // Google Form (if set) replaces the built-in form. Only docs.google.com/forms or forms.gle links are accepted.
+  var gm = (S.googleForm || "").match(/^https:\/\/(docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform|forms\.gle\/[\w-]+)/);
+  if (gm) {
+    var gf = gm[0];
+    if (gf.indexOf("docs.google.com") > -1) {
+      var fr = el("iframe"); fr.src = gf + "?embedded=true"; fr.title = "Contact form"; fr.loading = "lazy";
+      fr.className = "gform"; form.replaceWith(fr);
+    } else {  // short forms.gle links can't be embedded → show a button instead
+      var box = el("div", "gform-link"), b = el("a", "btn", "Open the contact form");
+      b.href = gf; b.target = "_blank"; b.rel = "noopener noreferrer"; box.appendChild(b); form.replaceWith(box);
+    }
+  } else if (/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(ep)) {
+    form.action = ep;
+  } else {
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    document.getElementById("send-btn").disabled = true;
+    document.getElementById("form-note").textContent = "Contact form not connected yet. Please use the booking button for now.";
+  }
+})();
