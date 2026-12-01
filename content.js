@@ -13,8 +13,8 @@ window.SITE = {
   name: "Mark Anthony Joelata",
   initials: "MJ",
   photo: "images/me.jpg",          // leave "" to show initials instead
-  role: "Executive Assistant & Operations Partner",
-  location: "Philippines · Works US hours",
+  role: "Virtual Executive Assistant for US Businesses",
+  location: "Philippines · Works US business hours",
 
   headline: "One point of contact. A whole team behind it.",
   subheadline:
@@ -111,6 +111,8 @@ window.SITE = {
   ],
 
   tools: ["Zoho One", "Salesforce", "HubSpot", "Follow Up Boss", "Monday.com", "Asana", "Trello", "Mailchimp", "Calendly", "RingCentral", "Zapier", "Canva", "Google Workspace", "Microsoft Office"],
+
+  industries: ["Real Estate Brokerages", "Property Management", "Real Estate Investors", "Financial Services", "Mortgage & Lending", "Tech Startups", "Home & Property Services", "Consulting Firms"],
 
   credentials: ["B.S. Business Administration", "Lean Six Sigma Yellow Belt (Trained)"],
 

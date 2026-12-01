@@ -28,7 +28,6 @@
   }
 
   document.querySelectorAll("[data-k]").forEach(function (n) { n.textContent = S[n.dataset.k] || ""; });
-  document.title = (S.name || "") + " — " + (S.role || "");
   document.getElementById("year").textContent = new Date().getFullYear();
 
   var av = document.getElementById("avatar"), photo = safeUrl(S.photo, true);
@@ -73,6 +72,7 @@
   }
   fill("tool-list", S.tools, function (t) { return el("span", null, t); });
   fill("cred-list", S.credentials, function (t) { return el("span", null, t); });
+  fill("industry-list", S.industries, function (t) { return el("span", null, t); });
   fill("faq-list", S.faq, function (f) {
     var d = el("details"); d.appendChild(el("summary", null, f.q)); d.appendChild(el("p", null, f.a)); return d;
   });
