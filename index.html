@@ -110,6 +110,22 @@ details p{color:var(--muted);margin:10px 0 0}
 .gform{width:100%;height:900px;border:0;border-radius:20px;background:#fff}
 .gform-link{background:var(--card);border-radius:20px;padding:32px;text-align:center}
 footer.site{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+footer.site a{color:var(--accent)}
+.lm{position:fixed;right:20px;bottom:20px;z-index:20;width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:16px;padding:18px 18px 16px;box-shadow:0 18px 50px -12px rgba(0,0,0,.35);animation:lmIn .35s ease-out}
+@media (max-width:520px){.lm{right:16px;left:16px;bottom:16px;width:auto}}
+@keyframes lmIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.lm{animation:none}}
+.lm .tag-free{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.lm h3{font-size:17px;margin:0 0 6px;padding-right:24px}
+.lm p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.lm .x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;border-radius:8px}
+.lm .x:hover{background:var(--soft)}
+.lm .btn{width:100%;text-align:center}
+#lm-dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 40px);background:var(--card)}
+#lm-dialog::backdrop{background:rgba(10,15,30,.6)}
+#lm-dialog .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600}
+#lm-dialog .bar button{border:0;background:transparent;font-size:24px;color:var(--muted);cursor:pointer;width:36px;height:36px;border-radius:8px}
+#lm-dialog iframe{display:block;width:100%;height:min(620px,calc(100vh - 110px));border:0;background:#fff}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -230,7 +246,18 @@ footer.site{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:cen
   </div>
 </main>
 
-<footer class="site"><div class="wrap">© <span id="year"></span> <span data-k="name"></span> · No cookies, no tracking.</div></footer>
+<footer class="site"><div class="wrap">© <span id="year"></span> <span data-k="name"></span> · <a href="#" class="js-lm" hidden>Free Delegation Playbook</a></div></footer>
+
+<aside class="lm" id="lm" aria-label="Free playbook offer" hidden>
+  <button class="x" type="button" id="lm-close" aria-label="Close offer">×</button>
+  <span class="tag-free">Free playbook</span>
+  <h3 id="lm-title"></h3>
+  <p id="lm-text"></p>
+  <button class="btn js-lm" type="button" id="lm-open"></button>
+</aside>
+<dialog id="lm-dialog" aria-label="Get the free playbook">
+  <div class="bar"><span id="lm-dlg-title"></span><button type="button" id="lm-dlg-close" aria-label="Close">×</button></div>
+</dialog>
 
 <script src="content.js"></script>
 <script src="app.js"></script>

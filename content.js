@@ -26,6 +26,14 @@ window.SITE = {
   formEndpoint: "",                // OR a Formspree link instead. If googleForm is filled in, this is ignored.
   linkedin: "https://www.linkedin.com/in/mark-anthony-joelata-6901b6210/",
 
+  // ---- Lead magnet (slide-in offer). Set form: "" to turn it off. ----
+  leadMagnet: {
+    title: "The Delegation Playbook",
+    text: "75 tasks US business owners hand off first, a 15-minute time audit and an ROI worksheet. Free PDF.",
+    button: "Send me the free playbook",
+    form: "https://docs.google.com/forms/d/e/1FAIpQLScnenI7rnrvJn1ZdZG_6UFFU7WQgrfntSbMnIl4mn0f4bCL6Q/viewform",
+  },
+
   stats: [
     { value: "10+", label: "years in operations & client support" },
     { value: "US", label: "business owners, executives & brokers" },

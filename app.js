@@ -104,4 +104,32 @@
     document.getElementById("send-btn").disabled = true;
     document.getElementById("form-note").textContent = "Contact form not connected yet. Please use the booking button for now.";
   }
+
+  // Lead magnet: slide-in after 50% scroll or exit intent; a closed offer stays hidden for 7 days.
+  var LM = S.leadMagnet || {}, lmUrl = ((LM.form || "").match(/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform/) || [])[0];
+  if (lmUrl) {
+    var box2 = document.getElementById("lm"), dlg = document.getElementById("lm-dialog"), KEY = "lm-dismissed";
+    document.getElementById("lm-title").textContent = LM.title || "";
+    document.getElementById("lm-text").textContent = LM.text || "";
+    document.getElementById("lm-open").textContent = LM.button || "Get it free";
+    document.getElementById("lm-dlg-title").textContent = LM.title || "";
+    var recent = function () { try { return Date.now() - (+localStorage.getItem(KEY) || 0) < 7 * 864e5; } catch (e) { return false; } };
+    var remember = function () { try { localStorage.setItem(KEY, Date.now()); } catch (e) {} };
+    var shown = false, show = function () { if (shown || recent()) return; shown = true; box2.hidden = false; };
+    var open = function (e) {
+      if (e) e.preventDefault();
+      if (!dlg.querySelector("iframe")) {
+        var f = el("iframe"); f.src = lmUrl + "?embedded=true&hl=en"; f.title = LM.title || "Free playbook"; dlg.appendChild(f);
+      }
+      box2.hidden = true; remember();
+      if (dlg.showModal) dlg.showModal(); else window.open(lmUrl + "?hl=en", "_blank", "noopener");
+    };
+    document.querySelectorAll(".js-lm").forEach(function (a) { a.hidden = false; a.addEventListener("click", open); });
+    document.getElementById("lm-close").addEventListener("click", function () { box2.hidden = true; remember(); });
+    document.getElementById("lm-dlg-close").addEventListener("click", function () { dlg.close(); });
+    addEventListener("scroll", function () {
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight * 0.5) show();
+    }, { passive: true });
+    document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) show(); });
+  }
 })();
