@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Security: only this site's own files may run, plus Leadfeeder (only if leadfeederId is set in content.js). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://sc.lfeeder.com; connect-src 'self' https://*.lfeeder.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.lfeeder.com; frame-src https://docs.google.com; base-uri 'none'; form-action https://formspree.io; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://sc.lfeeder.com; connect-src 'self' https://*.lfeeder.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.lfeeder.com; frame-src 'self' https://docs.google.com https://www.google.com; base-uri 'none'; form-action https://formspree.io; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Mark Anthony Joelata | Virtual Executive Assistant for US Businesses</title>
 <meta name="description" content="Virtual executive assistant for US business owners in real estate, property management, financial services and tech. 10+ years: calendar & inbox, CRM (HubSpot, Salesforce, Zoho, Follow Up Boss), project coordination, cold calling & appointment setting. Works US hours.">
@@ -125,7 +125,12 @@ footer.site a{color:var(--accent)}
 #lm-dialog::backdrop{background:rgba(10,15,30,.6)}
 #lm-dialog .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600}
 #lm-dialog .bar button{border:0;background:transparent;font-size:24px;color:var(--muted);cursor:pointer;width:36px;height:36px;border-radius:8px}
-#lm-dialog iframe{display:block;width:100%;height:min(620px,calc(100vh - 110px));border:0;background:#fff}
+#lm-dialog iframe{display:block;width:100%;height:min(620px,calc(100vh - 140px));border:0;background:#fff}
+.form-fallback{margin:10px 0 0;font-size:13px;text-align:center}
+.form-fallback a{color:inherit;opacity:.8}
+#lm-dialog .form-fallback{margin:0;padding:10px 16px;color:var(--muted)}
+.lm-done{padding:40px 24px;text-align:center;color:var(--ink);display:grid;gap:18px;justify-items:center}
+.lm-done strong{font-size:18px}
 [hidden]{display:none!important}
 </style>
 </head>

@@ -35,6 +35,7 @@ window.SITE = {
     text: "75 tasks US business owners hand off first, a 15-minute time audit and an ROI worksheet. Free PDF.",
     button: "Send me the free playbook",
     form: "https://docs.google.com/forms/d/e/1FAIpQLScnenI7rnrvJn1ZdZG_6UFFU7WQgrfntSbMnIl4mn0f4bCL6Q/viewform",
+    pdf: "files/delegation-playbook.pdf",   // shown as a Download button right after someone signs up
   },
 
   stats: [

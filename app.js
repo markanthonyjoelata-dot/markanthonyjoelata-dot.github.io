@@ -84,6 +84,12 @@
   });
   var lb = document.getElementById("li-btn"), li = safeUrl(S.linkedin); if (li) lb.href = li; else lb.hidden = true;
 
+  // Some browsers' strict tracking protection blocks embedded Google Forms, so every form gets a plain link too.
+  function fallback(url, text) {
+    var p = el("p", "form-fallback"), a = el("a", null, text);
+    a.href = url + "?hl=en"; a.target = "_blank"; a.rel = "noopener noreferrer"; p.appendChild(a); return p;
+  }
+
   // Contact form posts straight to Formspree, which emails you. Only a Formspree address is accepted.
   var form = document.getElementById("contact-form"), ep = S.formEndpoint || "";
   // Google Form (if set) replaces the built-in form. Only docs.google.com/forms or forms.gle links are accepted.
@@ -91,8 +97,10 @@
   if (gm) {
     var gf = gm[0];
     if (gf.indexOf("docs.google.com") > -1) {
-      var fr = el("iframe"); fr.src = gf + "?embedded=true&hl=en";  // hl=en: Google's own labels in English for every visitor fr.title = "Contact form"; fr.loading = "lazy";
+      // hl=en: Google's own labels in English for every visitor
+      var fr = el("iframe"); fr.src = gf + "?embedded=true&hl=en"; fr.title = "Contact form"; fr.loading = "lazy";
       fr.className = "gform"; form.replaceWith(fr);
+      fr.insertAdjacentElement("afterend", fallback(gf, "Form not loading? Open the contact form in a new tab"));
     } else {  // short forms.gle links can't be embedded → show a button instead
       var box = el("div", "gform-link"), b = el("a", "btn", "Open the contact form");
       b.href = gf; b.target = "_blank"; b.rel = "noopener noreferrer"; box.appendChild(b); form.replaceWith(box);
@@ -130,6 +138,15 @@
       if (e) e.preventDefault();
       if (!dlg.querySelector("iframe")) {
         var f = el("iframe"); f.src = lmUrl + "?embedded=true&hl=en"; f.title = LM.title || "Free playbook"; dlg.appendChild(f);
+        var fb = fallback(lmUrl, "Form not loading? Open it in a new tab"); dlg.appendChild(fb);
+        // The form's first load is the form itself; the next load is Google's thank-you page = signed up.
+        var loads = 0, pdf = safeUrl(LM.pdf, true);
+        f.addEventListener("load", function () {
+          if (++loads < 2 || !pdf || dlg.querySelector(".lm-done")) return;
+          var d = el("div", "lm-done"); d.appendChild(el("strong", null, "You're in! Your playbook is ready."));
+          var dl = el("a", "btn", "Download your playbook (PDF)"); dl.href = pdf; dl.target = "_blank"; dl.rel = "noopener"; dl.setAttribute("download", "");
+          d.appendChild(dl); f.replaceWith(d); fb.remove();
+        });
       }
       box2.hidden = true; remember();
       if (dlg.showModal) dlg.showModal(); else window.open(lmUrl + "?hl=en", "_blank", "noopener");
