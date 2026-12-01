@@ -26,6 +26,9 @@ window.SITE = {
   formEndpoint: "",                // OR a Formspree link instead. If googleForm is filled in, this is ignored.
   linkedin: "https://www.linkedin.com/in/mark-anthony-joelata-6901b6210/",
 
+  // ---- Company identification (Leadfeeder). Paste only the tracker ID, e.g. "ywVkO4X2abc7Z6Bj". "" = off. ----
+  leadfeederId: "",
+
   // ---- Lead magnet (slide-in offer). Set form: "" to turn it off. ----
   leadMagnet: {
     title: "The Delegation Playbook",

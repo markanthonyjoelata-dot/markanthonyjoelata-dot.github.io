@@ -105,6 +105,16 @@
     document.getElementById("form-note").textContent = "Contact form not connected yet. Please use the booking button for now.";
   }
 
+  // Leadfeeder company identification: loads only when an ID is set; discloses itself in the footer.
+  var lf = S.leadfeederId || "";
+  if (/^[A-Za-z0-9]{8,40}$/.test(lf)) {
+    window.ldfdr = window.ldfdr || function () { (window.ldfdr._q = window.ldfdr._q || []).push([].slice.call(arguments)); };
+    var ls = document.createElement("script"); ls.async = true; ls.src = "https://sc.lfeeder.com/lftracker_v1_" + lf + ".js";
+    document.head.appendChild(ls);
+    var note = el("div", null, "This site uses Leadfeeder to see which companies visit (business-level only).");
+    note.style.marginTop = "6px"; document.querySelector("footer.site .wrap").appendChild(note);
+  }
+
   // Lead magnet: slide-in after 50% scroll or exit intent; a closed offer stays hidden for 7 days.
   var LM = S.leadMagnet || {}, lmUrl = ((LM.form || "").match(/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform/) || [])[0];
   if (lmUrl) {
