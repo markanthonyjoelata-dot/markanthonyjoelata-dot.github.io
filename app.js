@@ -91,7 +91,7 @@
   if (gm) {
     var gf = gm[0];
     if (gf.indexOf("docs.google.com") > -1) {
-      var fr = el("iframe"); fr.src = gf + "?embedded=true"; fr.title = "Contact form"; fr.loading = "lazy";
+      var fr = el("iframe"); fr.src = gf + "?embedded=true&hl=en";  // hl=en: Google's own labels in English for every visitor fr.title = "Contact form"; fr.loading = "lazy";
       fr.className = "gform"; form.replaceWith(fr);
     } else {  // short forms.gle links can't be embedded → show a button instead
       var box = el("div", "gform-link"), b = el("a", "btn", "Open the contact form");
